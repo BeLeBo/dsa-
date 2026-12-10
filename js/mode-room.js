@@ -189,6 +189,7 @@ export function startRoomMode(initialSession, { onLeave }) {
       note: 'Änderungen werden automatisch gespeichert und live mit dem Raum geteilt.',
     }),
     rollOptions: { visibility: true, canSeeSecret: isMaster },
+    notesScope: `raum-${session.roomId}`,
   });
 
   const mapController = createMapController({

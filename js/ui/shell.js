@@ -11,6 +11,7 @@ import { openCheckDialog } from './check-dialog.js';
 import { createSheetView } from './sheet/view.js';
 import { createDiceView } from './dice-view.js';
 import { createLogView } from './protocol-view.js';
+import { createNotesWindow } from './notes-window.js';
 import { readJson, writeJson } from '../storage.js';
 import { heroName } from '../sheet.js';
 
@@ -37,7 +38,7 @@ const STATUS_TEXT = {
  * Menü-Knopf (letzter in der Tab-Leiste) mit dem Speicherstatus als farbigem Punkt: grün gespeichert,
  * gelb beim Speichern, rot offline oder bei Fehlern. Ausgeschrieben steht der Status im Menü.
  */
-function createMenuButton(store, { title, subtitle, menu }) {
+function createMenuButton(store, { title, subtitle, menu, notes }) {
   let state = 'saved';
   const statusText = h('span', { class: 'visually-hidden' }, STATUS_TEXT.saved);
   const status = h('span', { class: 'save-status', dataset: { status: state } }, statusText);
@@ -50,7 +51,9 @@ function createMenuButton(store, { title, subtitle, menu }) {
       title: `Menü – ${STATUS_TEXT.saved}`,
       onclick: () => {
         const info = [store.hero ? heroName(store.hero) : title(), subtitle(), STATUS_TEXT[state] ?? state];
-        openMenu({ ...menu(), info: info.filter(Boolean) });
+        const entries = menu();
+        const notesItem = { label: notes.isOpen() ? 'Notizen schließen' : 'Notizen', onClick: notes.toggle };
+        openMenu({ ...entries, items: [notesItem, ...entries.items], info: info.filter(Boolean) });
       },
     },
     icon(ICONS.menu),
@@ -140,7 +143,8 @@ function createTabBar(tabs, panels, initialTab = null, extra = null) {
  * @param {object} [options.rollOptions]        { visibility, canSeeSecret() } – siehe Probendialog
  * @param {() => Node} options.renderEmptyHero Inhalt des Held-Tabs ohne Held
  * @param {string} [options.initialTab]         Tab beim Start (sonst der zuletzt benutzte)
- * @param {() => object} options.menu     Menüeinträge (siehe menu.js)
+ * @param {() => object} options.menu     Menüeinträge (siehe menu.js); „Notizen“ kommt oben dazu
+ * @param {string} options.notesScope     wessen Notizen im Notizfenster: „raum-<id>“ oder „lokal“
  */
 export function createShell({
   store,
@@ -153,8 +157,10 @@ export function createShell({
   menu,
   rollOptions = {},
   initialTab = null,
+  notesScope,
 }) {
-  const menuButton = createMenuButton(store, { title, subtitle, menu });
+  const notes = createNotesWindow({ scope: notesScope });
+  const menuButton = createMenuButton(store, { title, subtitle, menu, notes });
   const panels = new Map(
     tabs.map((tab) => [tab.id, h('section', { id: `tab-${tab.id}`, class: 'tab-panel', role: 'tabpanel' })]),
   );

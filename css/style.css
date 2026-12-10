@@ -1649,6 +1649,127 @@ input.num::-webkit-inner-spin-button {
   font-variant-numeric: tabular-nums;
 }
 
+/* ---------- Notizfenster (Menü → Notizen) ---------- */
+
+/* Schwebt über allem, auch über der Karte im Vollbild (z-index 60); Dialoge liegen noch darüber. */
+.notes-window {
+  position: fixed;
+  z-index: 65;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.3);
+}
+
+.notes-window[hidden] {
+  display: none;
+}
+
+.notes-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding: 2px 2px 2px 12px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  cursor: grab;
+  touch-action: none; /* Ziehen verschiebt das Fenster, nicht die Seite */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.notes-window.is-dragging .notes-header {
+  cursor: grabbing;
+}
+
+.notes-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.notes-collapse .icon {
+  transition: transform 0.15s ease;
+}
+
+.notes-window.is-collapsed .notes-collapse .icon {
+  transform: rotate(180deg);
+}
+
+.notes-window.is-collapsed .notes-header {
+  border-bottom: 0;
+}
+
+.notes-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.notes-window.is-collapsed .notes-body,
+.notes-window.is-collapsed .notes-grip {
+  display: none;
+}
+
+.notes-text {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 10px 12px 18px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  resize: none;
+}
+
+.notes-text:focus {
+  outline: none;
+}
+
+.notes-window:focus-within {
+  border-color: var(--focus);
+}
+
+.notes-warning {
+  flex: none;
+  margin: 0;
+  padding: 6px 12px;
+  background: var(--failure-soft);
+  color: var(--failure);
+  font-size: 0.85rem;
+}
+
+/* Ecke unten rechts: Größe ändern (mit Finger oder Maus) */
+.notes-grip {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 28px;
+  height: 28px;
+  cursor: nwse-resize;
+  touch-action: none;
+  background: linear-gradient(
+    135deg,
+    transparent 0 55%,
+    var(--muted) 55% 60%,
+    transparent 60% 72%,
+    var(--muted) 72% 77%,
+    transparent 77%
+  );
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notes-collapse .icon {
+    transition: none;
+  }
+}
+
 /* ---------- Meldungen ---------- */
 
 .toasts {

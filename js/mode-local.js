@@ -64,6 +64,7 @@ export function startLocalMode({ onLeave }) {
     actorName: () => heroName(store.hero),
     renderEmptyHero: () => null,
     menu,
+    notesScope: 'lokal',
   });
 
   const saver = createSaver({

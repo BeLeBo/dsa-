@@ -39,6 +39,7 @@ alles live für alle synchronisiert.
 | 24    | Aventurien-Karte (Ulisses-Kartenpaket), Ausschnitt für die Spieler      | ✅ fertig |
 | 25    | Regionalkarten und politische Karte aus dem Kartenpaket                 | ✅ fertig |
 | 26    | „i“-Beschreibungen, Belastung aus Rüstung, Aufschlüsselung der Proben   | ✅ fertig |
+| 27    | Notizfenster: eigene Notizen in einem kleinen, verschiebbaren Fenster   | ✅ fertig |
 
 ## Einrichtung Schritt für Schritt
 
@@ -244,6 +245,13 @@ Die App muss dazu über `https://` laufen (GitHub Pages erfüllt das) – bzw. l
 - **Protokoll:** alle Würfe mit Heldennamen und Uhrzeit, zum Aufklappen mit allen Einzelwürfeln.
   Im Raum gemeinsam für alle (je nach Sichtbarkeit), ohne Raum nur auf diesem Gerät.
 - **Gruppe** (nur im Raum): Kampf & Initiative, Raumcode, Einladung, Helden, Mitglieder; **Raum verlassen**.
+- **Notizen:** **Menü** → **Notizen** öffnet ein kleines Fenster, das über allem schwebt – auch über der
+  Karte im Vollbild – und offen bleibt, während man weiterspielt (Namen, Hinweise, offene Fragen …).
+  An der Kopfzeile ziehen verschiebt es, die Ecke unten rechts ändert die Größe, **▾** (oder doppelt auf
+  die Kopfzeile tippen) klappt es zur Kopfzeile ein, **×** schließt es (Menü → **Notizen schließen** ebenso).
+  Der Text wird **nur auf diesem Gerät** gespeichert – je Raum getrennt, dazu eigene Notizen für „Ohne
+  Raum“ – und niemand sonst sieht ihn, auch nicht der Meister. Lage, Größe und ob das Fenster offen ist,
+  merkt sich das Gerät. (Das Feld **Notizen** im Heldenbogen gibt es weiterhin; es gehört zum Helden.)
 - **Menü** (letzter Knopf der Tab-Leiste unten): oben Held, Raum, Rolle und Speicherstand; **Anderen
   Helden wählen** (Spieler im Raum), Export/Import, Einladung teilen, Raum verlassen bzw. „Mit einer
   Gruppe spielen“, App installieren, außerdem die Geräteeinstellungen:
